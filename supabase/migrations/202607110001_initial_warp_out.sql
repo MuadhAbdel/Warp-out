@@ -68,7 +68,7 @@ create table public.loads (
   current_longitude numeric(9,6),
   miles_out numeric(7,2),
   paperwork_status text not null default 'Not started',
-  check_in_token text not null default encode(gen_random_bytes(24), 'hex'),
+  check_in_token text not null default encode(extensions.gen_random_bytes(24), 'hex'),
   check_in_token_expires_at timestamptz not null default (now() + interval '7 days'),
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
@@ -123,7 +123,7 @@ create table public.driver_check_in_links (
   id uuid primary key default gen_random_uuid(),
   load_id uuid not null references public.loads(id) on delete cascade,
   phone text not null,
-  token text not null unique default encode(gen_random_bytes(24), 'hex'),
+  token text not null unique default encode(extensions.gen_random_bytes(24), 'hex'),
   sent_at timestamptz,
   expires_at timestamptz not null default (now() + interval '7 days'),
   used_at timestamptz,

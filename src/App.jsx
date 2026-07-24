@@ -10,6 +10,7 @@ import {
   FileSignature,
   FileText,
   Gauge,
+  LogOut,
   MapPin,
   MessageSquare,
   Phone,
@@ -25,6 +26,7 @@ import {
 } from 'lucide-react';
 import { Button } from './components/Button.jsx';
 import { StatusBadge } from './components/StatusBadge.jsx';
+import { useAuth } from './context/AuthContext.jsx';
 import { LoadStatus } from './utils.js';
 import {
   assignDoor as assignDoorRemote,
@@ -219,6 +221,7 @@ export default function App() {
           </nav>
           <div className="border-t border-warp-border p-4">
             <BackendStatus />
+            <AccountBlock />
             <Button variant="ghost" fullWidth className="mt-3 text-sm" onClick={resetDemo}>Reset Demo</Button>
           </div>
         </aside>
@@ -315,6 +318,24 @@ const BackendStatus = () => (
     </p>
   </div>
 );
+
+const AccountBlock = () => {
+  const { backendReady, profile, signOut } = useAuth();
+  if (!backendReady || !profile) return null;
+
+  return (
+    <div className="mt-3 rounded-lg border border-warp-border bg-warp-bg p-3">
+      <div className="text-sm font-bold text-white">{profile.full_name}</div>
+      <div className="text-xs text-warp-muted">{profile.role.replace('_', ' ')} &middot; {profile.organization?.name}</div>
+      <div className="mt-2 truncate text-[11px] text-warp-muted" title="Share this with teammates to have them join your organization">
+        Org ID: {profile.organization_id}
+      </div>
+      <button onClick={signOut} className="mt-2 flex items-center gap-1 text-xs font-bold text-warp-muted hover:text-white">
+        <LogOut size={13} /> Sign out
+      </button>
+    </div>
+  );
+};
 
 const Overview = ({ loads, selectedLoad, setSelectedId, setActiveView }) => {
   const activeCount = loads.length;

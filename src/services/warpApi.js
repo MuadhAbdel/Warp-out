@@ -91,6 +91,75 @@ export const createLumperPaymentLink = async ({ loadId, amountCents }) => {
   return { data, error };
 };
 
+export const signUpWithPassword = async ({ email, password }) => {
+  if (!supabase) return demoResponse('Sign-up unavailable in demo mode.');
+  const { data, error } = await supabase.auth.signUp({ email, password });
+  return { data, error };
+};
+
+export const signInWithPassword = async ({ email, password }) => {
+  if (!supabase) return demoResponse('Sign-in unavailable in demo mode.');
+  const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+  return { data, error };
+};
+
+export const fetchMyProfile = async () => {
+  if (!supabase) return { data: null, error: null };
+
+  const user = await supabase.auth.getUser();
+  const userId = user.data.user?.id;
+  if (!userId) return { data: null, error: null };
+
+  const { data, error } = await supabase
+    .from('profiles')
+    .select('*, organization:organizations(id, name, kind)')
+    .eq('id', userId)
+    .maybeSingle();
+
+  return { data, error };
+};
+
+export const createOrganizationAndProfile = async ({ orgName, orgKind, role, fullName, phone }) => {
+  if (!supabase) return demoResponse('Organization setup unavailable in demo mode.');
+
+  const user = await supabase.auth.getUser();
+  const userId = user.data.user?.id;
+  if (!userId) return { data: null, error: new Error('Sign in before setting up an organization.') };
+
+  // A brand-new org has no profile pointing at it yet, so current_org_id() is
+  // still null and the organizations SELECT policy would reject reading the
+  // row straight back. Generate the id client-side to skip that read.
+  const newOrgId = crypto.randomUUID();
+  const { error: orgError } = await supabase
+    .from('organizations')
+    .insert({ id: newOrgId, name: orgName, kind: orgKind });
+  if (orgError) return { data: null, error: orgError };
+
+  const { data, error } = await supabase
+    .from('profiles')
+    .insert({ id: userId, organization_id: newOrgId, role, full_name: fullName, phone: phone || null })
+    .select('*, organization:organizations(id, name, kind)')
+    .single();
+
+  return { data, error };
+};
+
+export const joinOrganization = async ({ organizationId, role, fullName, phone }) => {
+  if (!supabase) return demoResponse('Joining an organization is unavailable in demo mode.');
+
+  const user = await supabase.auth.getUser();
+  const userId = user.data.user?.id;
+  if (!userId) return { data: null, error: new Error('Sign in before joining an organization.') };
+
+  const { data, error } = await supabase
+    .from('profiles')
+    .insert({ id: userId, organization_id: organizationId, role, full_name: fullName, phone: phone || null })
+    .select('*, organization:organizations(id, name, kind)')
+    .single();
+
+  return { data, error };
+};
+
 const demoResponse = (message) => ({
   data: { demo: true, message },
   error: null
