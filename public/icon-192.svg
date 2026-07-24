@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 192 192" role="img" aria-label="Warp-Out">
+  <rect width="192" height="192" rx="42" fill="#0a0f12"/>
+  <path d="M42 112h64l-13 34 58-66H88l13-34-59 66Z" fill="#f04438"/>
+  <path d="M44 144h73" stroke="#2dd4bf" stroke-width="10" stroke-linecap="round"/>
+</svg>

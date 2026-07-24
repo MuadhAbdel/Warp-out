@@ -1,0 +1,8 @@
+{
+  "name": "Warp-Out",
+  "description": "A high-speed digital check-in system for logistics. Features real-time driver tracking and instant document transmission.",
+  "requestFramePermissions": [
+    "camera",
+    "geolocation"
+  ]
+}

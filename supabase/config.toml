@@ -1,0 +1,8 @@
+[functions.send-checkin-link]
+verify_jwt = true
+
+[functions.create-lumper-payment]
+verify_jwt = true
+
+[functions.stripe-webhook]
+verify_jwt = false

@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "warp-out-dev",
+      "runtimeExecutable": "C:\\Users\\Muadh\\OneDrive\\Documents\\warp-out\\.claude\\run-dev.cmd",
+      "runtimeArgs": [],
+      "port": 5173
+    }
+  ]
+}
